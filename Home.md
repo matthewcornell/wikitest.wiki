@@ -1,1 +1,1 @@
-Welcome to the wikitest wiki!
+Welcome to the wikitest wiki. Link to source file: [abs](https://github.com/matthewcornell/wikitest/blob/master/README.md) and [rel](/matthewcornell/wikitest/blob/master/README.md).
