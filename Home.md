@@ -1,1 +1,1 @@
-Welcome to the wikitest wiki. Link to source file: [abs](https://github.com/matthewcornell/wikitest/blob/master/README.md) and [rel](/matthewcornell/wikitest/blob/master/README.md).
+Welcome to the wikitest wiki. Link to source file: [abs](https://github.com/matthewcornell/wikitest/blob/master/README.md) and [rel](/matthewcornell/wikitest/blob/master/README.md). wiki markup syntax to [[2nd page|Second Page]]
