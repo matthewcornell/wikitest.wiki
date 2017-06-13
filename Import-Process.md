@@ -4,7 +4,7 @@ are the steps that accomplish this. Note that the final import
 "deliverable" is the `unique_case_data table` in the
 [[Dengue-Cases-Database]].
 
-1. [test](#test)
+1. [test](#test-extract-all)
 1. [Transfer Access and CSV files to idmodeling1.jhsph.edu](#transfer-access-and-csv-files-to-idmodeling1.jhsph.edu)
 1. [Transfer Access file from idmodeling1.jhsph.edu to sphhs-bioepi01.umass.edu](#Transfer-Access-file-from-idmodeling1.jhsph.edu-to-sphhs-bioepi01.umass.edu)
 1. [Extract all of the Access table's fields to a CSV file](#Extract-all-of-the-Access-table's-fields-to-a-CSV-file)
@@ -54,7 +54,7 @@ names. There are two steps:
 	$ mdb-export final_2016.mdb final_2016 > ../../original_data/dengue_cases_2016_final.csv
 	```
 
-# Test
+# Test Extract all
 
 Test!
 
