@@ -4,14 +4,14 @@ are the steps that accomplish this. Note that the final import
 "deliverable" is the `unique_case_data table` in the
 [[Dengue-Cases-Database]].
 
-1. [Transfer Access and CSV files to idmodeling1.jhsph.edu](#Transfer-Access-and-CSV-files-to-idmodeling1.jhsph.edu)
+1. [Transfer Access and CSV files to idmodeling1.jhsph.edu](#transfer-access-and-csv-files-to-idmodeling1.jhsph.edu)
 1. [Transfer Access file from idmodeling1.jhsph.edu to sphhs-bioepi01.umass.edu](#Transfer-Access-file-from-idmodeling1.jhsph.edu-to-sphhs-bioepi01.umass.edu)
 1. [Extract all of the Access table's fields to a CSV file](#Extract-all-of-the-Access-table's-fields-to-a-CSV-file)
 1. [Update /home/atushar/dengue_data/dengue_case_metadata.txt](#Update-/home/atushar/dengue_data/dengue_case_metadata.txt)
 1. [Add a corresponding R file to `file_specific_code`](#Add-a-corresponding-R-file-to-`file_specific_code`)
 1. [Run `make test-input`](#Run-`make test-input`)
 1. [Run `make import`](#Run-`make-import`)
-1. [Run `make test-output`](#Run-`make-test-output`)
+1. [Run `make test-output`](#run-`make-test-output`)
 
 
 # Transfer Access and CSV files to idmodeling1.jhsph.edu
