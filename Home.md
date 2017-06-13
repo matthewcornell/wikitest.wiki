@@ -13,7 +13,7 @@ Epidemic Transmission Using Spatial Surveillance):
  
 > ... aims to develop and extend statistical and modeling methodologies to correct for biases in surveillance data, 
 > impute missing data, predict the course of epidemics, and appropriately characterize the uncertainty in estimates
-> and predictions at relevant spatial scales_.
+> and predictions at relevant spatial scales.
 
 The codebase that makes those predictions and generates the reports uses an underlying Postgres database that this
 wiki describes, along with the detailed steps used to create it whenever new data arrives. This wiki also gives an
