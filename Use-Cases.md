@@ -1,7 +1,7 @@
 Following are descriptions of the applications that make use of the `unique_case_data table` in the `dengue_cases`
 database.
 
-TODO verify all of these
+TODO verify all of these and add any missing ones
 
 
 # Impetus forecasting
