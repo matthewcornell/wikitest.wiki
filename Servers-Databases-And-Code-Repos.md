@@ -38,7 +38,7 @@ Directories of interest:
 # Codebases
 
 The data import codebase is located on GitHub at https://github.com/reichlab/dengue-data , and a local copy is cloned 
-at `sphhs-bioepi01.umass.edu:/home/atushar/dengue-data-new-repo`. The branches are currently in flux.
+at `sphhs-bioepi01.umass.edu:/home/atushar/dengue-data-new-repo`. The branches are currently in flux:
 
 TODO descriptions:
 
@@ -56,4 +56,4 @@ Locations of other codebases are found in [[Use-Cases]].
 The the `dengue_cases` Postgres database is served on `sphhs-bioepi01.umass.edu` at port 6392. For details on connecting
 to it from R or the command line, see the relevant sections in the document [accessing dengue database
 server](https://docs.google.com/document/d/1lKaIE1-n9vo05nhJpUPGoX3XDesDdX0ZBG9hs6d4LMQ). See [[Dengue-Cases-Database]]
-for database details including namespaces, tables, and functions.
+for database details including namespaces, functions, and tables.

@@ -1,6 +1,11 @@
 As described in [[Import-Process]], the final import deliverable is the `unique_case_data table` in the `dengue_cases`
 database served by Postgres running on the secure UMass/Amherst server documented in
-[[Servers-Databases-And-Code-Repos]]. This page documents the database's namespaces, tables, and functions.
+[[Servers-Databases-And-Code-Repos]]. This page documents the database's namespaces, functions, and tables.
+
+
+- [Namespaces/Schemas](#namespaces-schemas)
+- [Functions](#functions)
+- [Tables](#tables)
 
 
 # Namespaces/Schemas
@@ -77,11 +82,6 @@ TODO go over this more carefully:
   filling in some zeros. This is a problem we are currently working on.
 
 
-# Tables
-
-TODO xx
-
-
 # Functions
 
 TODO more detailed documentation and example calls:
@@ -89,3 +89,8 @@ TODO more detailed documentation and example calls:
 - `aggregate_table()`: Creates aggregate counts at various spatial/temporal scales.
 - `most_recent_deliveries()`: Returns all cases reported in the most recent reports.
 - `unique_case_data()`: Returns how the table unique_case_data would have looked if you accessed it on the given date.
+
+
+# Tables
+
+TODO xx
