@@ -2,8 +2,7 @@ As described in [[Import-Process]], the final import deliverable is the `unique_
 database served by Postgres running on the secure UMass/Amherst server documented in
 [[Servers-Databases-And-Code-Repos]]. This page documents the database's namespaces, functions, and tables.
 
-
-- [Namespaces/Schemas](#namespaces-schemas)
+- [Namespaces/Schemas](#namespacesschemas)
 - [Functions](#functions)
 - [Tables](#tables)
 
@@ -22,7 +21,7 @@ TODO go over this more carefully:
   type conversions.
 - We add two columns: an integer indicating which row of a data file the data came from `delivery_file_row`, and a
   timestamp indicating when the data was most recently imported `import_stamp`. These values are primarily for
-  consistency checks or debuging and are not relevant to data analysis.
+  consistency checks or debugging and are not relevant to data analysis.
 - The instructions in `file_specific_code/<file_name>.R` are used to modify *column names only* to assure that column
   names are unique. The most common issue is that columns will have the name `date` but contain a variety of date
   formats.
@@ -42,7 +41,7 @@ TODO go over this more carefully:
 
 - Each table in this namespace matches a table from `original_data`.
 - The text tables are loaded to R and we apply all transformations from `data_import/standardize_pipeline_code.R`.
-  That code defines sets of column mappings using R code and is discussed further in section XXXXX.
+  That code defines sets of column mappings using R code and is discussed further in section TODO __.
 - We keep *most* columns, the columns we keep are defined in `shared_data.R`. The goal is to drop columns which are not 
   in use and/or currently poorly defined. These columns remain in the original data files, the .csv versions of the
   original data files, and in the `original_data` namespace.
@@ -82,6 +81,11 @@ TODO go over this more carefully:
   filling in some zeros. This is a problem we are currently working on.
 
 
+## `summary_data`
+
+TODO description
+
+
 # Functions
 
 TODO more detailed documentation and example calls:
@@ -93,4 +97,37 @@ TODO more detailed documentation and example calls:
 
 # Tables
 
-TODO xx
+TODO go over this description from Josh: 
+
+There is a table called `unique_case_data`. Constructing this table is the main purpose of the database.
+
+It includes all cases which are currently reported, and various information about them. It includes information present
+in the original file, and derivatives of it. In addition, it includes a the first date that each case is reported. This
+is the only piece of information not extracted from the original .csv . Instead, we maintain a table which keeps track
+of when reports were first observed. There are two proposed systems for this. One is represented by the table
+first_reports. In this scenario, we look at each reported case, and try and determine which cases are most likely the
+first report. From there, we planned to aggregate the delivery dates over probability. The second scenario is
+represented by the table `first_deliveries`. In this scenario, we look at unique identifiers, and use those to extract
+the first reported date. We are currently defining unique ids based on some of the fields, however we know these fields
+are unstable. We are currently in scenario 2, but we were working on scenario 1. There is a lot of room for improvement
+here, since scenario 1 is unfinished, and incorrect.
+
+There is another important aspect of the database, which is related to `unique_case_data`. We want to be able to
+simulate the information available in the database at a previous time. This helps us do model fitting on simulated
+partial information and also (will hopefully later) serve as a check that everything is stable. This functionality is
+encapsulated in a function `unique_case_data(access_date)`. The `unique_case_data` table is the same as
+`unique_case_data()`, but is saved for convenience. This function returns how the table `unique_case_data` would have
+looked if you accessed it on the given date. To pull the current cases, we take all cases reported in the most recent
+reports. Reports are cumulative, so we do not need to look at more than one report per year. There is a function
+`most_recent_delivery(access_date)` which extracts those reports. We extract all cases from those reports in the correct
+year from the table `standardized_data.case_data`, and join it with first_delivery on UID. `standardized_data.case_data`
+is a union all of each other table in the `standardized_data` schema.
+
+There is also functionality to create aggregate counts at various spatial/temporal scales. This is encapsulated in the
+`aggregate_table(access_date, spatial_scale, temporal_scale)` function. There is a plan to use this to automatically
+keep updated aggregate tables on subversion, but that plan has not migrated to the server yet.
+
+There is also older data back to 1968, which is separate, and pre-aggregated at the level of months and provinces. We
+interpolate this data to the week and biweek scale (the functions for this are also part of the GitHub repository), and
+use it to produce aggregate tables.
+
