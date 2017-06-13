@@ -1,8 +1,6 @@
-The Dengue Fever data is imported from the Thai MPH every two weeks,
-which provides Access and CSV files that begin the process. Following
-are the steps that accomplish this. Note that the final import
-"deliverable" is the `unique_case_data table` in the
-[[Dengue-Cases-Database]].
+The Dengue Fever data is imported from the Thai MPH every two weeks, which provides Access and CSV files that begin the
+process. Following are the steps that accomplish this. Note that the final import deliverable is the `unique_case_data
+table` in the [[Dengue-Cases-Database]].
 
 1. [Transfer Access and CSV files to idmodeling1.jhsph.edu](#transfer-access-and-csv-files-to-idmodeling1jhsphedu)
 1. [Transfer Access file from idmodeling1.jhsph.edu to sphhs-bioepi01.umass.edu](#transfer-access-file-from-idmodeling1jhsphedu-to-sphhs-bioepi01umassedu)
@@ -16,33 +14,25 @@ are the steps that accomplish this. Note that the final import
 
 # Transfer Access and CSV files to idmodeling1.jhsph.edu
 
-Every two weeks the Thai MPH transfers via SFTP an Access and CSV file
-(we ignore the CSV) for that period to
-`sftp://idmodeling1.jhsph.edu:/home/suthanun/incoming`, and then email
-members of the TODO email list to announce the new files. The Access
-file format used for delivery has changed over time but is now .mdb
-files named like `wk22_2017.mdb`. The Access file contains one table
-with columns that have varied in the past, both the column name and
-which columns are included. The import code normalizes these later in
-the process.
+Every two weeks the Thai MPH transfers via SFTP an Access and CSV file (we ignore the CSV) for that period to
+`idmodeling1.jhsph.edu:/home/suthanun/incoming`, and then email members of the TODO email list to announce the new
+files. The Access file format used for delivery has changed over time but is now .mdb files named like `wk22_2017.mdb`.
+The Access file contains one table with columns that have varied in the past, both the column name and which columns are
+included. The import code normalizes these later in the process.
 
 
 # Transfer Access file from idmodeling1.jhsph.edu to sphhs-bioepi01.umass.edu
 
-UMass then transfers the Access file to
-`sftp://sphhs-bioepi01.umass.edu/home/atushar/dengue_data/raw/rolling`. (File
-names were normalized somewhat in the past, but are now left as-is.)
+UMass then transfers the Access file to `sphhs-bioepi01.umass.edu/home/atushar/dengue_data/raw/rolling`. (File names
+were normalized somewhat in the past, but are now left as-is.)
 
 
 # Extract all of the Access table's fields to a CSV file
 
-UMass manually runs commands from the
-[MDB Tools project](http://mdbtools.sourceforge.net/) extract all
-fields from the Access table's fields to a CSV file located at
-`/home/sakrejda/dengue_data/original_data`. We extract the CSV file
-ourselves rather than relying on the one provided by the MPH because
-we want to ensure we are extracting all fields using their native
-names. There are two steps:
+UMass manually runs commands from the [MDB Tools project](http://mdbtools.sourceforge.net/) extract all fields from the
+Access table's fields to a CSV file located at `/home/sakrejda/dengue_data/original_data`. We extract the CSV file
+ourselves rather than relying on the one provided by the MPH because we want to ensure we are extracting all fields
+using their native names. There are two steps:
 
 1. List all tables in access db files (there should only be one):
 	```bash
@@ -55,13 +45,10 @@ names. There are two steps:
 
 # Update /home/atushar/dengue_data/dengue_case_metadata.txt
 
-UMass manually maintains the file
-`/home/atushar/dengue_data/dengue_case_metadata.txt`, which tracks
-information about each CSV file we extract. It captures which files
-from the original_data folder to read, and also stores some metadata
-about the file that's used in later processing. Tracking this is
-important partly because which columns are included has changed over
-time. The file contains these columns:
+UMass manually maintains the file `/home/atushar/dengue_data/dengue_case_metadata.txt`, which tracks information about
+each CSV file we extract. It captures which files from the original_data folder to read, and also stores some metadata
+about the file that's used in later processing. Tracking this is important partly because which columns are included has
+changed over time. The file contains these columns:
 
 TODO clean up descriptions:
 
@@ -77,17 +64,12 @@ TODO clean up descriptions:
    a specific year.
 
 
-Note: Over time the MPH has added additional data, resulting in
-different colunms being available depending on the year. Overall,
-there are two major sets of data available: Count-only data from 1968
-to 2005, and case details available from 1999 onward. The former is
-contained in the file
-`/home/atushar/dengue_data/original_data/dengue_counts_1968_to_2005.csv`
-and contains per-province counts, one month per row. For the more
-recent files containing actual cases, we have one case per row. Again,
-which columns are provided has varied over time. For example,
-`dengue_cases_1999.csv` through `dengue_cases_2001.csv` contains these
-columns:
+Note: Over time the MPH has added additional data, resulting in different colunms being available depending on the year.
+Overall, there are two major sets of data available: Count-only data from 1968 to 2005, and case details available from
+1999 onward. The former is contained in the file
+`/home/atushar/dengue_data/original_data/dengue_counts_1968_to_2005.csv` and contains per-province counts, one month per
+row. For the more recent files containing actual cases, we have one case per row. Again, which columns are provided has
+varied over time. For example, `dengue_cases_1999.csv` through `dengue_cases_2001.csv` contains these columns:
 
 - `SEX,AGE,RPDT,ILDT,disease,province,opd,status,hospital,year,ageyrmo,hospitalgr,metropol`
 
@@ -105,27 +87,26 @@ with these columns:
 
 # Add a corresponding R file to `file_specific_code`
 
-To insulate the code from column differences, we maintain an R file
-for each CSV file that was extracted. These files are located under
-the `file_specific_code` directory in the locally-closed repo:
-`sphhs-bioepi01.umass.edu:/home/atushar/dengue-data-new-repo` and are
-named like `dengue_cases_2017_wk_18.R`. Here are typical contents:
+To insulate the code from column differences, we maintain an R file for each CSV file that was extracted. These files
+are located under the `file_specific_code` directory in the locally-closed repo:
+`sphhs-bioepi01.umass.edu:/home/atushar/dengue-data-new-repo` and are named like `dengue_cases_2017_wk_18.R`. Here are
+typical contents:
 
 ```r
-    source('standard_rolling_dump_mapping.R')
-    
-    column_map <- c(column_map,list(
-	    date_sick_mdyhms = 'datesick',
-	    date_define_mdyhms = 'datedefine',
-	    date_death_mdyhms = 'datedeath',
-	    date_record_mdyhms = 'daterecord',
-	    date_reach_mdyhms = 'datereach'
-		))
+source('standard_rolling_dump_mapping.R')
+
+column_map <- c(column_map,list(
+    date_sick_mdyhms = 'datesick',
+    date_define_mdyhms = 'datedefine',
+    date_death_mdyhms = 'datedeath',
+    date_record_mdyhms = 'daterecord',
+    date_reach_mdyhms = 'datereach'
+    ))
 ```
 
 
 # Run `make test-input`
-To test the data directory for consistency, run:
+To test the data directory for consistency, run this target in Makefile:
 
 ```bash
 $ make test-input

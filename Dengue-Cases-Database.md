@@ -1,5 +1,91 @@
-As described in [[Import-Process]], the final import "deliverable" is the `unique_case_data table` in the `dengue_cases` database served by Postgres running on the secure UMass/Amherst server documented in [[Servers-And-Database-Access]]. For details on connecting to it from R or the command line, see the document [accessing dengue database server](https://docs.google.com/document/d/1lKaIE1-n9vo05nhJpUPGoX3XDesDdX0ZBG9hs6d4LMQ).
+As described in [[Import-Process]], the final import deliverable is the `unique_case_data table` in the `dengue_cases`
+database served by Postgres running on the secure UMass/Amherst server documented in
+[[Servers-Databases-And-Code-Repos]]. This page documents the database's namespaces, tables, and functions.
 
-This page documents the database's namespaces, tables, and functions.
 
-xx
+# Namespaces/Schemas
+
+Following are descriptions the five schemas in the database.
+
+TODO go over this more carefully:
+
+
+## `original_data`
+
+- Data is read using R as *text* and written as one data table per file in this schema. Currently this uses `read.csv`
+  with `colClasses='character'`, `stringsAsFactors=FALSE`, and `check.names=FALSE` to avoid column name mangling and 
+  type conversions.
+- We add two columns: an integer indicating which row of a data file the data came from `delivery_file_row`, and a
+  timestamp indicating when the data was most recently imported `import_stamp`. These values are primarily for
+  consistency checks or debuging and are not relevant to data analysis.
+- The instructions in `file_specific_code/<file_name>.R` are used to modify *column names only* to assure that column
+  names are unique. The most common issue is that columns will have the name `date` but contain a variety of date
+  formats.
+- The historical count data covering 1968-2005 is loaded into one table named `dengue_counts_1968_to_2005`
+- The individual case data covering 1999-2010 is loaded into tables named `dengue_cases_YYYY`.
+- Starting with 2013, week 44 we began to receive individual case data in a single file approximately every two weeks.
+  These files are loaded into tables named `dengue_cases_YYYY_wk_WW` with YYYY being the year and WW being the week of
+  the year as indicated by the original data file sent to us*. They appear to be associated with the most recent week
+  of data sent to us.
+- For the years 2013-current we also have a set of final year numbers which are placed in tables named
+  `dengue_cases_YYYY_final`. In years with confusion about the final numbers the final files are numbered as in
+  `dengue_cases_2013_2`.
+- At this stage all columns have a name that is standardized among tables.
+
+
+## `standardized_columns`
+
+- Each table in this namespace matches a table from `original_data`.
+- The text tables are loaded to R and we apply all transformations from `data_import/standardize_pipeline_code.R`.
+  That code defines sets of column mappings using R code and is discussed further in section XXXXX.
+- We keep *most* columns, the columns we keep are defined in `shared_data.R`. The goal is to drop columns which are not 
+  in use and/or currently poorly defined. These columns remain in the original data files, the .csv versions of the
+  original data files, and in the `original_data` namespace.
+- At this stage we also add the delivery date column and the name of the *original* delivery file as noted in a manually
+  maintained file: `dengue_case_metadata.txt`
+- At this stage all columns have a name and data type, and *both* are standardized among tables. 
+
+
+## `standarized_data`
+ 
+- Each table from `standardized_columns` matches a table from this namespace. In `standardized_data` we add columns
+  s.t. all case data tables have the same columns. Columns of missing data are filled with `NA` values. We also 
+  calculate a `uid` from the `uid_fields` defined in `shared_data.R`, as well as a `uid_by_file` from the same
+  `uid_fields` plus the delivery file name.
+- This brings to an end the file-by-file processing pipeline and allows the file-specific tables to be merged.
+- In this namespace we also create a merged table of all case data (called `case_data`).
+- The UID values are SHA512, calculated within Postgres using a native function and stored as a `bytea` data type.
+  They allow us to identify individual cases given that we are not provided a unique id.
+- For each table in this namespace there is a matching table (`<name>_replicate_counts`) with a UID column and the
+  corresponding number of times that UID appears in the original table.
+
+
+## `public`
+
+- This schema contains all general use tables including country data, map data, case data, and aggregated case count
+  data.
+- The main case data table is `unique_case_data`. This table takes the table `standardized_data.case_data`, removes
+  duplicated rows (of which there are many due to each case appearing in multiple data deliveries), and produces rows 
+  with the most complete data from all times that a case was delivered.
+- The table `unique_case_data_by_delivery` does the same except that it maintains the duplicates across deliveries and
+  allows us to see what the data set looked like at each delivery.
+- There is a set of aggregated count tables at the province, district, and sub-district spatial levels and weekly,
+  biweekly, and monthly time scales. These are named `<spatial>_level_<time>_case_counts` and are currently aggregated
+  by these levels only. We can construct more tables on request, get in touch. These tables *omit zero counts* as they
+  only aggregate case data.
+- There is also a set of aggregated tables which *fill in zero counts* but involve some touchy SQL and potentially miss
+  filling in some zeros. This is a problem we are currently working on.
+
+
+# Tables
+
+TODO xx
+
+
+# Functions
+
+TODO more detailed documentation and example calls:
+
+- `aggregate_table()`: Creates aggregate counts at various spatial/temporal scales.
+- `most_recent_deliveries()`: Returns all cases reported in the most recent reports.
+- `unique_case_data()`: Returns how the table unique_case_data would have looked if you accessed it on the given date.
