@@ -1,4 +1,4 @@
-The Dengue Fever data is imported from the Thai MPH every two weeks, which provides Access and CSV files that begin the
+The Dengue Fever data is imported from the Thai MOPH every two weeks, which provides Access and CSV files that begin the
 process. Following are the steps that accomplish this. Note that the final import deliverable is the `unique_case_data
 table` in the [[Dengue-Cases-Database]].
 
@@ -14,7 +14,7 @@ table` in the [[Dengue-Cases-Database]].
 
 # Transfer Access and CSV files to idmodeling1.jhsph.edu
 
-Every two weeks the Thai MPH transfers via SFTP an Access and CSV file (we ignore the CSV) for that period to
+Every two weeks the Thai MOPH transfers via SFTP an Access and CSV file (we ignore the CSV) for that period to
 `idmodeling1.jhsph.edu:/home/suthanun/incoming`, and then email members of the TODO email list to announce the new
 files. The Access file format used for delivery has changed over time but is now .mdb files named like `wk22_2017.mdb`.
 The Access file contains one table with columns that have varied in the past, both the column name and which columns are
@@ -31,7 +31,7 @@ were normalized somewhat in the past, but are now left as-is.)
 
 UMass manually runs commands from the [MDB Tools project](http://mdbtools.sourceforge.net/) extract all fields from the
 Access table's fields to a CSV file located at `/home/sakrejda/dengue_data/original_data`. We extract the CSV file
-ourselves rather than relying on the one provided by the MPH because we want to ensure we are extracting all fields
+ourselves rather than relying on the one provided by the MOPH because we want to ensure we are extracting all fields
 using their native names. There are two steps:
 
 1. List all tables in access db files (there should only be one):
@@ -64,7 +64,7 @@ TODO clean up descriptions:
    a specific year.
 
 
-Note: Over time the MPH has added additional data, resulting in different colunms being available depending on the year.
+Note: Over time the MOPH has added additional data, resulting in different colunms being available depending on the year.
 Overall, there are two major sets of data available: Count-only data from 1968 to 2005, and case details available from
 1999 onward. The former is contained in the file
 `/home/atushar/dengue_data/original_data/dengue_counts_1968_to_2005.csv` and contains per-province counts, one month per

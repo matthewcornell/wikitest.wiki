@@ -1,6 +1,6 @@
 Welcome to the dengue-data wiki!
 
-This wiki documents the import process that creates the project's central "dengue_cases" Postgres database, along with
+This wiki documents the import process that creates the Impetus Project's central "dengue_cases" Postgres database, along with
 its main use cases.
 
 TODO: [Contribution guidelines for this project](docs/CONTRIBUTING.md)
@@ -19,6 +19,25 @@ The codebase that makes those predictions and generates the reports uses an unde
 wiki describes, along with the detailed steps used to create it whenever new data arrives. This wiki also gives an
 overview of the former and with other database applications, esp. the analytics database (in the form of CSV files)
 that's stored for researchers' use.
+
+
+# Database source and overview
+
+Through our collaboration with the Thai Ministry of Public Health (MOPH), we have curated a dataset containing over 2.5
+million records of unique cases of dengue fever infections in Thailand since 1968. All of these records come from their
+national surveillance system. Thailand has 76 provinces, or “changwat” (plus one municipality, Bangkok) and close to 900
+districts, or “amphoe”. Based on census data from 2002, districts have on average about 70,000 residents, although they
+range in size from about 2,000 to over 400,000.
+
+Records of dengue fever are split into three categories, dengue fever (DF), dengue hemorrhagic fever (DHF), and dengue
+shock syndrome (DSS), representing different clinical manifestations of infection with dengue virus. DHF and DSS are
+severe forms of dengue that are often clinically attended. In our modeling to date, we have used records of DHF because
+it was the first of the three to become a notifiable disease, and reporting of DHF is likely more consistent over time
+since it is usually a hospital-attended illness.
+
+Data were collected and reported in different ways over time. Prior to 1999, we have monthly province-level counts of
+DHF. After 1999, we have list-list data (one case per row) with detailed case-level information, including an address
+code that specifies province, district, subdistrict, and in some cases the village level.
 
 
 # Contents

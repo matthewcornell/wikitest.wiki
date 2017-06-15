@@ -7,9 +7,12 @@ TODO verify all of these and add any missing ones
 # Impetus forecasting
 
 Impetus (AKA SPaMD) is the main project that makes use of the `unique_case_data table` to make predictions and generate
-reports from them. It is an R project located at https://epimodeling.springloops.io/ .
-
-TODO code overview
+reports from them. It is an R project located at https://epimodeling.springloops.io/ . The entry point is
+[run-forecast-make-report.sh](
+https://epimodeling.springloops.io/project/156725/svn/source/browse/-/trunk%2Fsource%2Frealtime-dengue-reports%2Frun-forecast-make-report.sh)
+, which calls `run-latest-forecast.R`, weaves the Rnw file
+`trunk/source/realtime-dengue-reports/makeReport/makeReport.Rnw` , and then converts it to PDF via
+[knit2pdf](https://www.rdocumentation.org/packages/knitr/versions/1.16/topics/knit2pdf).
 
 
 # Analytics database
@@ -32,4 +35,3 @@ den.data <- load.thailand.dengue("data/Dengue-Biweek-1968-2010-seed393.csv",wld.
 This is a project to analyze data reporting delays.
 
 TODO project description, source location
- 
