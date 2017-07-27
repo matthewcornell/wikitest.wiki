@@ -6,7 +6,7 @@ phase are detailed below in order of execution.
 
 # 1_import_data.R
 
-(See note in [[Servers-Databases-And-Code-Repos]] re: the `$DATA_DIR` variable.)
+(See note in [[Servers-Databases-And-Code-Repos#data_dir-variable]] re: the `$DATA_DIR` variable.)
 
 1. `1_original_to_sql.R`: Uses the `$DATA_DIR/dengue_case_metadata.txt` file to identify the CSV files to
 load, and then loads each into its own table in the `original_data` schema. Loads each file's corresponding
