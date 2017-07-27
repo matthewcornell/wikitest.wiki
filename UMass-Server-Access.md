@@ -9,7 +9,7 @@ managed by the Reich Lab. The VM is hosted in the LAN_BIOEPI virtual private net
 
 # Obtaining a UMass network account to access the VPN
 
-If you do not have a UMass account, please email [Nick Reich](nick@umass.edu) and request an account. To access the
+If you do not have a UMass account, please email [Nick Reich](mailto:nick@umass.edu) and request an account. To access the
 LAN_BIOEPI VPN, users must either have a SPIRE ID that has been given permission to access the VPN (see next section),
 or have been given the credentials to a Reich Lab subsidiary account. The subsidiary accounts are owned by Nicholas
 Reich (SPIRE ID: nick)  and have already been added to the VPN_BIOEPI group. Subsidiary accounts will be assigned to a
@@ -21,31 +21,41 @@ Collaborators are asked to store their password in a secure fashion, following a
 
 If you receive an account from Nick, it should already have permission to access the VPN. However, if it does not have
 access, to have an account be added to the VPN-BIOEPI group, an email request must be sent to
-[lansupport@it.umass.edu](lansupport@it.umass.edu). This is the group that determines which users can use the VPN setup
-LAN_BIOEPI. UMass IT will only put in the requested users and only those users will be able to access that VPN Group and
-through that, the dengue database server.
+[lansupport@it.umass.edu](mailto:lansupport@it.umass.edu). This is the group that determines which users can use the VPN
+setup LAN_BIOEPI. UMass IT will only put in the requested users and only those users will be able to access that VPN
+Group and through that, the dengue database server.
 
 
 # Connecting to the VPN
-Users must download the Junos Pulse VPN client from the UMass OIT website. You will need to enter your UMass account
+**Windows/Mac** users must download the Junos Pulse VPN client from the [UMass OIT website](https://www.umass.edu/it/software/junos-pulse-vpn). You will need to enter your UMass account
 information to download the software. More info on the VPN network is available here. After downloading and installing
 the client, follow the following instructions to connect to the server:
 
 1. Open the client
 1. Click the "+"
-1. Type field should be “Policy Secure (UAC) or Connect Secure (VPN)”
+1. Type field should be "Policy Secure (UAC) or Connect Secure (VPN)"
 1. Name field is meaningless, so enter something here.
 1. Server URL is `sslvpn.umass.edu`
 1. Click "connect"
-1. Choose LAN_BIOEPI. (You could choose the checkbox to “save settings”)
+1. Choose LAN_BIOEPI. (You could choose the checkbox to "save settings")
 1. Input your VPN account username and password (this will either be your SPIRE login, SPIRE NET ID, or the subsidiary
-   account information provided above). Do NOT choose the checkbox to “save settings” in this step.
+   account information provided above). Do NOT choose the checkbox to "save settings" in this step.
 
+**Linux** users can use [openconnect](https://www.infradead.org/openconnect/) which supports pulse secure VPN. Not all versions are reported to work correctly. As of this writing, versions equal to or greater than `v7.07-0` work well. After installing openconnect, the following set of commands can be executed in your shell each time you want to connect to the VPN.
+
+```bash
+sudo openconnect --juniper sslvpn.umass.edu
+
+# When asked, enter the realm as LAN_BIOEPI
+# Next, enter the username and password
+```
+These settings can be saved too, check the openconnect documentation for details. Alternative connection methods are available [here](https://wiki.archlinux.org/index.php/Juniper_VPN). Additionally, your desktop environment's network manager might support juniper VPN out of the box. In that case, you need to create a new VPN by following the relevant connection wizard.
 
 # Getting a database account and password
 
-Users must e-mail [Abhinav Tushar](abhinav.tushar.vs@gmail.com) from their work account with their full name. Your
-username will be firstname_lastname and the password will be delivered to you via a secure UMass UDrive file transfer.
+Users must e-mail [Abhinav Tushar](mailto:abhinav.tushar.vs@gmail.com) from their work account with their full name.
+Your username will be firstname_lastname and the password will be delivered to you via a secure UMass UDrive file
+transfer.
 
 
 # Accessing the database
@@ -56,12 +66,12 @@ command line postgres clients (psql and similar), R (using RPostgreSQL package o
 repo/packages (see [[Use-Cases]]). The connection parameters are:
    - host: sphhs-bioepi01.umass.edu
    - username: fullfirstname_fulllastname
-   - database name: “dengue_cases”
+   - database name: "dengue_cases"
    - port is 6392 (or whatever else you chose for a local port)
    - password is left blank
 
 1. On the unix command line (assuming that you have postgres installed), the following command should prompt you for
-   your password and then connect you to the database. Type “\q” to exit the database.
+   your password and then connect you to the database. Type "\q" to exit the database.
    
    ```bash
    psql -U firstname_lastname -d dengue_cases -p 6392 -h sphhs-bioepi01.umass.edu
@@ -69,10 +79,10 @@ repo/packages (see [[Use-Cases]]). The connection parameters are:
 
 1. For R, using RPostgreSQL connection and direct SQL queries:
    ```r
-   install.packages(“RPostgreSQL”) # yes capitalization counts…
-   library(RPostgreSQ    L)
-   conn <- dbConnect(PostgreSQL(), user=fullfirstname_fulllastname, port=6392, dbname=”dengue_cases”)
-   dbGetQuery(conn, “SELECT …”)
+   install.packages("RPostgreSQL") # yes capitalization counts…
+   library(RPostgreSQL)
+   conn <- dbConnect(PostgreSQL(), user=fullfirstname_fulllastname, port=6392, dbname="dengue_cases")
+   dbGetQuery(conn, "SELECT ...")
    ```
 
 1. For R using dplyr, you can read more about accessing databases via R in this vignette.
@@ -94,7 +104,7 @@ following solution for connecting to the database in a script:
 - Set permissions for this file to be read-write for the user and inaccessible for everyone else, e.g.
   `chmod 600 ~/.postgresql/postgresql.key`
 - Read this file into your script, store it as a variable, and pass it to the password field.
-- NOTE: if your password as a “\” in it, you may need to double-escape it to be read properly.
+- NOTE: if your password as a "\" in it, you may need to double-escape it to be read properly.
 
 
 # Connecting to database using SSL

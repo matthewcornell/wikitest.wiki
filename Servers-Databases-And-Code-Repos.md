@@ -1,6 +1,12 @@
 Following are the servers, database, and code repositories participating in the project.
 
 
+# $DATA_DIR variable
+
+Please note regarding directory paths: In this documentation we use the Bash-style prefix `$DATA_DIR` for clarity rather
+than the current absolute path (`/home/atushar/dengue_data`), which is subject to change.
+
+
 # Servers
 
 There are two servers involved in the hosting and updating of the `dengue-cases` database. To get access to the UMass
@@ -13,7 +19,8 @@ Kaminsky](mailto:jkaminsky@jhu.edu).
 
 This server is to which the Thai MOPH collaborators uses SFTP to upload Access and CSV files. Directories of interest:
 
-- `idmodeling1.jhsph.edu:/home/suthanun/incoming`: Destination of the files.
+- `idmodeling1.jhsph.edu:/home/sasithan/incoming`: Destination of the files.
+- `idmodeling1.jhsph.edu:/home/suthanun/incoming`: Former destination (documented here should we need to go back to older files).
 
 
 ## UMass server: `sphhs-bioepi01.umass.edu`
@@ -23,30 +30,22 @@ takes place.
 
 Directories of interest:
 
-- `/home/atushar/dengue-data-new-repo` (`base_dir` variable in R): Cloned copy of the GitHub repository.
-- `/home/atushar/dengue_data` (`base_data_dir` variable): Parent data directory that has subdirectories for raw and
+- `$DATA_DIR/dengue-data-new-repo` (`base_dir` variable in R): Cloned copy of the GitHub repository.
+- `$DATA_DIR/dengue_data` (`base_data_dir` variable): Parent data directory that has subdirectories for raw and
   processed data.
-- `/home/atushar/dengue_data/raw`: Contains unprocessed MOPH data. Files are located either here (archive data from
-  previous years) or under `/home/atushar/dengue_data/raw/rolling` for current data.
-- `/home/atushar/dengue_data/original_data` (`original_data_dir` variable): Contains a normalized version of the CSV
-  files in `/home/atushar/dengue_data/raw`. It is these files that are actually imported into the database.
-- `/home/atushar/dengue_data/peripheral_data` (`peripheral_data_dir` variable): Contains unique-geocodes.rds, which has
+- `$DATA_DIR/raw`: Contains unprocessed MOPH data. Files are located either here (archive data from
+  previous years) or under `$DATA_DIR/raw/rolling` for current data.
+- `$DATA_DIR/original_data` (`original_data_dir` variable): Contains a normalized version of the CSV
+  files in `$DATA_DIR/raw`. It is these files that are actually imported into the database.
+- `$DATA_DIR/peripheral_data` (`peripheral_data_dir` variable): Contains unique-geocodes.rds, which has
   [TIS 1099](https://en.wikipedia.org/wiki/Thai_Industrial_Standard_1099-2548) codes used during import.
-- `/home/atushar/dengue_data/aggregated_data`: TODO `aggregated_data` variable set but unused in shared_data.R?
-- `/home/atushar/dengue_data/processed_data`: TODO `processed_data_dir` variable set but unused in shared_data.R?
   
 
 # Codebases
 
 The data import codebase is located on GitHub at https://github.com/reichlab/dengue-data , and a local copy is cloned 
-at `sphhs-bioepi01.umass.edu:/home/atushar/dengue-data-new-repo`. The branches are currently in flux:
-
-TODO descriptions:
-
-- https://github.com/reichlab/dengue-data/tree/master
-- https://github.com/reichlab/dengue-data/tree/master-old
-- https://github.com/reichlab/dengue-data/tree/debug/date-fix
-- https://github.com/reichlab/dengue-data/tree/feature/public-count-tables
+at `sphhs-bioepi01.umass.edu:/$DATA_DIR/dengue-data-new-repo`. The `master` branch is the currently running one, and
+it is where main line development takes place.
 
 
 Locations of other codebases are found in [[Use-Cases]].

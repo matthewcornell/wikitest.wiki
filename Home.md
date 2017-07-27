@@ -1,15 +1,13 @@
 Welcome to the dengue-data wiki!
 
-This wiki documents the import process that creates the Impetus Project's central "dengue_cases" Postgres database, along with
-its main use cases.
-
-TODO: [Contribution guidelines for this project](docs/CONTRIBUTING.md)
+This wiki documents the import process that creates the Impetus Project's central `dengue_cases` Postgres database, 
+along with its main use cases.
 
 
 # Overview
 
-The [Impetus Project](http://www.iddynamics.jhsph.edu/projects/impetus) (The Improving Methods for Prediction of
-Epidemic Transmission Using Spatial Surveillance):
+The [Impetus Project](http://www.iddynamics.jhsph.edu/projects/impetus) (Improving Methods for Prediction of Epidemic
+Transmission Using Spatial Surveillance):
  
 > ... aims to develop and extend statistical and modeling methodologies to correct for biases in surveillance data, 
 > impute missing data, predict the course of epidemics, and appropriately characterize the uncertainty in estimates
@@ -25,8 +23,8 @@ that's stored for researchers' use.
 
 Through our collaboration with the Thai Ministry of Public Health (MOPH), we have curated a dataset containing over 2.5
 million records of unique cases of dengue fever infections in Thailand since 1968. All of these records come from their
-national surveillance system. Thailand has 76 provinces, or “changwat” (plus one municipality, Bangkok) and close to 900
-districts, or “amphoe”. Based on census data from 2002, districts have on average about 70,000 residents, although they
+national surveillance system. Thailand has 76 provinces, or "changwat" (plus one municipality, Bangkok) and close to 900
+districts, or "amphoe". Based on census data from 2002, districts have on average about 70,000 residents, although they
 range in size from about 2,000 to over 400,000.
 
 Records of dengue fever are split into three categories, dengue fever (DF), dengue hemorrhagic fever (DHF), and dengue
@@ -49,4 +47,6 @@ code that specifies province, district, subdistrict, and in some cases the villa
   and functions.
 - [[Use-Cases]]: Lists the applications that use the `dengue_cases` database, including the main one that makes
   predictions and generates final reports.
+- [[Automated-Tests]]: Documents the current set of tests that run when an import executes.
+- [[Backups]]: Specifies the database backup scheme in place.
 - [[Unique-Ids]]: Describes the challenge in uniquely identifying cases, and our current and proposed solutions.

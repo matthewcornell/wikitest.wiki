@@ -9,9 +9,8 @@ database served by Postgres running on the secure UMass/Amherst server documente
 
 # Namespaces/Schemas
 
-Following are descriptions the five schemas in the database.
-
-TODO go over this more carefully:
+Following are descriptions the five schemas in the database. Note: In this documentation, a table's schema is `public`
+if a schema is not explicit.
 
 
 ## `original_data`
@@ -37,25 +36,12 @@ TODO go over this more carefully:
 - At this stage all columns have a name that is standardized among tables.
 
 
-## `standardized_columns`
-
-- Each table in this namespace matches a table from `original_data`.
-- The text tables are loaded to R and we apply all transformations from `data_import/standardize_pipeline_code.R`.
-  That code defines sets of column mappings using R code and is discussed further in section TODO __.
-- We keep *most* columns, the columns we keep are defined in `shared_data.R`. The goal is to drop columns which are not 
-  in use and/or currently poorly defined. These columns remain in the original data files, the .csv versions of the
-  original data files, and in the `original_data` namespace.
-- At this stage we also add the delivery date column and the name of the *original* delivery file as noted in a manually
-  maintained file: `dengue_case_metadata.txt`
-- At this stage all columns have a name and data type, and *both* are standardized among tables. 
-
-
 ## `standarized_data`
  
-- Each table from `standardized_columns` matches a table from this namespace. In `standardized_data` we add columns
-  s.t. all case data tables have the same columns. Columns of missing data are filled with `NA` values. We also 
-  calculate a `uid` from the `uid_fields` defined in `shared_data.R`, as well as a `uid_by_file` from the same
-  `uid_fields` plus the delivery file name.
+- Each table from `original_data` matches a table from this namespace. In `standardized_data` we add columns s.t. all 
+  case data tables have the same columns. Columns of missing data are filled with `NA` values. We also calculate a `uid` 
+  from the `uid_fields` defined in `shared_data.R`, as well as a `uid_by_file` from the same `uid_fields` plus the 
+  delivery file name.
 - This brings to an end the file-by-file processing pipeline and allows the file-specific tables to be merged.
 - In this namespace we also create a merged table of all case data (called `case_data`).
 - The UID values are SHA512, calculated within Postgres using a native function and stored as a `bytea` data type.
@@ -83,21 +69,39 @@ TODO go over this more carefully:
 
 ## `summary_data`
 
-TODO description
+TBD
 
 
 # Functions
 
-TODO more detailed documentation and example calls:
+TBD More detailed documentation and example calls:
 
-- `aggregate_table()`: Creates aggregate counts at various spatial/temporal scales.
-- `most_recent_deliveries()`: Returns all cases reported in the most recent reports.
-- `unique_case_data()`: Returns how the table unique_case_data would have looked if you accessed it on the given date.
+- `aggregate_table(acess_date, spatial_aggregation = 'province', temporal_aggregation = 'biweek')`: Creates aggregate counts at various spatial/temporal scales.
+    - arguments
+        - access_date`: Only look at reports delivered before this date.  Defaults to **now**.
+        - spatial_aggregation`: Which spatial scale to aggregate over.  Options are **province**, district, subdistrict, village.
+        - temporal_aggregation`: Which temporal scale to aggregate over.  Options are week, **biweek**, month, year.
+    - return A table with these columns
+        - date_sick_year`: The year
+        - time_in_year`: depends on temporal_scale.  The number of <temporal_aggregation>s that have passed since the beginning of the year.
+        - geocode`: The geocode of a particular <spatial_aggregation>
+        - cases`: How many reported cases there are for this date_sick_year,time_in_year,geocode combination.
+        - spatial_level`: is always the same as spatial_aggregation
+        - temporal_level`: is always the same as temporal_aggregation
+- `most_recent_deliveries(acess_date)`: Returns all cases reported in the most recent reports.
+    - arguments
+        - access_date`: Only look at reports delivered before this date.  Defaults to **now**.
+    - return A table with these columns
+        - delivery_year`: The year the report covers.  Since reports start from scratch each year, we need one most recent report for each year.  delivery_year is not the same as the year(date_delivered).
+        - date_delivered`: The date we received this report.
+        - file_name`: The name of the file containing the report.
+- `unique_case_data(acess_date)`: Returns how the table unique_case_data would have looked if you accessed it on the given date.
+    - arguments
+        - access_date`: Only look at reports delivered before this date.  Defaults to **now**.
+    - return A table with the same columns as unique_case_data
 
 
 # Tables
-
-TODO go over this description from Josh: 
 
 There is a table called `unique_case_data`. Constructing this table is the main purpose of the database.
 

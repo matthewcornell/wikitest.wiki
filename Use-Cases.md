@@ -1,8 +1,6 @@
 Following are descriptions of the applications that make use of the `unique_case_data table` in the `dengue_cases`
 database.
 
-TODO verify all of these and add any missing ones
-
 
 # Impetus forecasting
 
@@ -34,4 +32,11 @@ den.data <- load.thailand.dengue("data/Dengue-Biweek-1968-2010-seed393.csv",wld.
 
 This is a project to analyze data reporting delays.
 
-TODO project description, source location
+TBD project description, source location
+
+
+# Spatiotemporal dynamics of intra-annual waves
+
+This project analyzes the spatiotemporal dynamics of intra-annual waves in Thailand and attempts to explain the reasons
+behind the phenomenon of rural districts leading in those waves. The project combines district level case counts after 
+2008 from the UMASS database (using an R library) with case counts before 2008 stored in csv file on Hopkins server.
