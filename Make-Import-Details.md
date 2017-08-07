@@ -1,10 +1,10 @@
 This page summarizes the details of importing from the CSV files.
 
-Import runs in two phases: Load the CSV files' data and then create unique the `unique_case` table. The details of each 
+Import runs in two phases: Load the CSV files' data and then create the `unique_case` table. The details of each 
 phase are detailed below in order of execution.
 
 
-# 1_import_data.R
+# import_data.R
 
 (See note in [[Servers-Databases-And-Code-Repos#data_dir-variable]] re: the `$DATA_DIR` variable.)
 
@@ -37,16 +37,22 @@ and monthly counts, then uses a spline curve to interpolate in-between data, and
 `weekly_dengue_counts_1968_to_2005` table.
 
 
-# 2_create_unique_data.R
+# create the `unique_case` table
 
-This phase creates the final `unique_case` table based on the case tables built by the previous phase, and also creates
-functions and additional tables, which are documented in [[Dengue-Cases-Database]]. In order of creation:
+This phase runs a sequence of SQL files that creates the final `unique_case` table based on the case tables built by the
+previous phase, and also creates functions and additional tables, which are documented in [[Dengue-Cases-Database]].
+Here are the tables and functions in order of creation:
 
-- `most_recent_deliveries()`
-- `first_delivery`
-- `standardized_data.case_reports_with_delivery_information`
-- `unique_case_data()`
-- `unique_case_data()`
-- `first_reports`
-- `aggregate_table()`
+- `1_create_first_delivery_tb.sql`:
+  - `most_recent_deliveries()` function
+  - `first_delivery` table
+- `2_create_standardized_data.case_reports_with_delivery_information_tb.sql`:
+  - `standardized_data.case_reports_with_delivery_information` table
+- `3_create_unique_case_data_tb.sql`:
+  - `unique_case_data()` function
+  - `unique_case_data` table
+- `4_create_first_reports_tb.sql`:
+  - `first_reports` table
+- `5_create_aggregate_table_fn.sql`:
+  - `aggregate_table()` function
 
