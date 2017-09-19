@@ -6,7 +6,7 @@ table` in the [[Dengue-Cases-Database]].
 1. [Transfer Access file from idmodeling1.jhsph.edu to sphhs-bioepi01.umass.edu](#transfer-access-file-from-idmodeling1jhsphedu-to-sphhs-bioepi01umassedu)
 1. [Extract all of the Access table's fields to a CSV file](#extract-all-of-the-access-tables-fields-to-a-csv-file)
 1. [Update $DATA_DIR/dengue_case_metadata.txt](#update-data_dirdengue_datadengue_case_metadatatxt)
-1. [Add a corresponding R file to `$CODE_DIR/file_specific_code`](#add-a-corresponding-r-file-to-file_specific_code)
+1. [Add a corresponding R file to $CODE_DIR/file_specific_code](#add-a-corresponding-r-file-to-file_specific_code)
 1. [Run `make test-input`](#run-make-test-input)
 1. [Run `make import`](#run-make-import)
 1. [Run `make test-output`](#run-make-test-output)
@@ -86,12 +86,11 @@ with these columns:
 - `"DISEASE","SEX","YEAR","MONTH","DAY","MARIETAL","RACE","OCCUPAT","ADDRCODE","PROVINCE","METROPOL","HOSPITAL","TYPE","RESULT","DATESICK","DATEDEFINE","DATEDEATH","DATERECORD","DATEREACH","ORGANISM","COMPLICA","icd10"`
 
 
-# Add a corresponding R file to `$CODE_DIR/file_specific_code`
+# Add a corresponding R file to $CODE_DIR/file_specific_code
 
 To insulate the code from column differences, we maintain an R file for each CSV file that was extracted. These files
-are located under the `file_specific_code` directory in the locally-cloned repo:
-`sphhs-bioepi01.umass.edu:/$CODE_DIR` and are named like `dengue_cases_2017_wk_18.R`. Here are
-typical contents:
+are located under the `$CODE_DIR/file_specific_code` directory in the locally-cloned repo, and are named like
+`dengue_cases_2017_wk_18.R`. Here are typical contents:
 
 ```r
 source('standard_rolling_dump_mapping.R')
