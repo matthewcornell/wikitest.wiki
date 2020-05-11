@@ -4,6 +4,10 @@ This wiki documents the import process that creates the Impetus Project's centra
 along with its main use cases.
 
 
+# non-MD files?
+- [download_forecasts.R](download_forecasts.R)
+
+
 # Overview
 
 The [Impetus Project](http://www.iddynamics.jhsph.edu/projects/impetus) (Improving Methods for Prediction of Epidemic
