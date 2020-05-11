@@ -4,8 +4,10 @@ This wiki documents the import process that creates the Impetus Project's centra
 along with its main use cases.
 
 
-# non-MD files?
+# temp
 - [download_forecasts.R](download_forecasts.R)
+- [Make-Import-Details](Make-Import-Details)
+- [Make-Import-Details.md](Make-Import-Details.md)
 
 
 # Overview
